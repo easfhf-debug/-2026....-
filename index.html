@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>دوري كأس العالم للتوقعات 2026</title>
+  <style>
+    :root {
+      --bg: #0b0f1c;
+      --surface: #12182a;
+      --gold: #d4af37;
+      --gold2: #c6a23a;
+      --text: #f0e6c5;
+      --muted: #a3adc2;
+      --border: #2e3a4e;
+      --accent: #1b2135;
+      --card: #1b2135;
+      --danger: #e74c3c;
+    }
+    .t-green { --bg: #0a1c0f; --surface: #0f1f14; --gold: #2ecc71; --gold2: #27ae60; --text: #e0f0e0; --card: #132418; }
+    .t-blue { --bg: #0a0f20; --surface: #0f1528; --gold: #3498db; --gold2: #2980b9; --text: #dde8f5; --card: #111a2e; }
+    .t-red { --bg: #1a0a0a; --surface: #241010; --gold: #e74c3c; --gold2: #c0392b; --text: #f5dddd; --card: #2e1111; }
+    .t-purple { --bg: #140a1c; --surface: #1c0f24; --gold: #9b59b6; --gold2: #8e44ad; --text: #e8ddf0; --card: #1f1229; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      font-family: 'Segoe UI', 'Tahoma', 'Cairo', sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 12px;
+      transition: all 0.3s;
+    }
+    .app {
+      width: 100%;
+      max-width: 900px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 16px 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,175,55,0.2);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(180deg, #f9e076, #c6a23a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 4px;
+    }
+    h2 { color: var(--gold); font-size: 1.1rem; margin-bottom: 8px; }
+    h3 { color: var(--gold); font-size: 0.95rem; margin-bottom: 6px; }
+    .sub { text-align: center; color: var(--muted); margin-bottom: 14px; font-size: 0.8rem; border-bottom: 1px dashed var(--gold); padding-bottom: 8px; }
+    .box {
+      background: var(--accent);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    label { display: block; margin-bottom: 3px; color: var(--gold); font-weight: 600; font-size: 0.85rem; }
+    input, select, textarea, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #0c101f;
+      color: var(--text);
+      outline: none;
+      width: 100%;
+      margin-bottom: 8px;
+      transition: 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 6px rgba(212,175,55,0.3); }
+    button {
+      background: linear-gradient(145deg, var(--gold2), #8b6b1c);
+      color: #0b0f1c;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(198,162,58,0.25);
+      width: auto;
+      display: inline-block;
+    }
+    button:hover { filter: brightness(1.15); }
+    .btn-sm { padding: 6px 10px; font-size: 0.75rem; margin: 2px; }
+    .btn-danger { background: #7a2e2e; color: #fdd; }
+    .btn-info { background: #2e4a5c; color: #dde; }
+    .btn-block { display: block; width: 100%; margin: 4px 0; }
+
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .nav button { font-size: 0.78rem; padding: 7px 10px; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      background: #1a1f33; color: #f9e076; padding: 12px 22px;
+      border-radius: 30px; border: 1px solid var(--gold); z-index: 9999;
+      font-weight: bold; animation: fadeInOut 3.5s forwards; text-align: center; max-width: 90vw;
+    }
+    @keyframes fadeInOut {
+      0% { opacity: 0; top: -20px; } 15% { opacity: 1; top: 20px; } 80% { opacity: 1; top: 20px; } 100% { opacity: 0; top: -20px; }
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    th { background: #1f253b; padding: 9px; color: var(--gold); font-weight: 600; text-align: center; font-size: 0.8rem; }
+    td { padding: 9px; text-align: center; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+    .avatar-sm { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); vertical-align: middle; }
+    .avatar-lg { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+    .flag { font-size: 1.3rem; margin: 0 3px; }
+    .clickable { cursor: pointer; color: var(--gold); text-decoration: underline; font-weight: bold; }
+    .clickable:hover { color: #fff; }
+    .badge { background: var(--gold); color: #000; padding: 2px 7px; border-radius: 10px; font-size: 0.65rem; font-weight: bold; }
+    .badge-admin { background: #e74c3c; color: #fff; }
+    .stat-box { display: inline-block; background: #1a1f33; padding: 8px 12px; border-radius: 12px; margin: 3px; text-align: center; min-width: 60px; }
+    .stat-box .big { font-size: 1.3rem; font-weight: bold; color: var(--gold); }
+    .stat-box .lbl { font-size: 0.65rem; color: var(--muted); }
+    .msg-bubble { background: #1e253b; padding: 7px 12px; border-radius: 14px; margin: 3px 0; border-right: 3px solid var(--gold); font-size: 0.8rem; }
+    textarea { resize: vertical; min-height: 45px; }
+    .match-row { background: var(--card); border-radius: 12px; padding: 10px; margin-bottom: 8px; border-right: 4px solid var(--gold); }
+    .match-row.locked { opacity: 0.6; border-right-color: #666; }
+    .match-row .score-input { width: 48px; display: inline; text-align: center; padding: 6px; }
+    details { margin: 6px 0; }
+    details summary { color: var(--gold); cursor: pointer; font-weight: bold; }
+    .group-table td { font-size: 0.7rem; padding: 4px; }
+    .group-table input { width: 45px; font-size: 0.7rem; padding: 4px; margin: 0; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="toastContainer"></div>
+
+  <!-- شاشة الدخول -->
+  <div id="loginScreen">
+    <h1>🏆 دوري كأس العالم للتوقعات 2026</h1>
+    <div class="sub">⚽ تنافس مع أصدقائك</div>
+    <div class="box">
+      <label>🔑 الرمز السري</label>
+      <input type="password" id="passInput" placeholder="أدخل الرمز" value="1">
+      <button class="btn-block" id="loginBtn">🚀 دخول</button>
+      <p style="font-size:0.7rem;color:var(--muted);text-align:center;">الرمز الافتراضي: 1</p>
+    </div>
+  </div>
+
+  <!-- الشاشة الرئيسية -->
+  <div id="mainScreen" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+      <h1 style="margin:0;font-size:1.4rem;">⚽ كأس العالم 2026</h1>
+      <div>
+        <span id="userTag" style="color:var(--gold);font-weight:bold;"></span>
+        <button class="btn-sm btn-danger" id="logoutBtn">🚪</button>
+      </div>
+    </div>
+    <div class="sub" id="welcomeLine"></div>
+
+    <div class="nav">
+      <button class="btn-sm" id="navMatches">📅 المباريات</button>
+      <button class="btn-sm" id="navTable">🏅 الترتيب</button>
+      <button class="btn-sm" id="navProfile">👤 ملفي</button>
+      <button class="btn-sm" id="navGroups">📊 المجموعات</button>
+      <button class="btn-sm" id="navAdmin" style="display:none;">⚙️ الإدارة</button>
+    </div>
+
+    <div id="sectionMatches"></div>
+    <div id="sectionTable" class="hidden"><div class="box"><h3>🏅 المتصدرون</h3><table id="leaderboardTable"><thead><tr><th>#</th><th>اللاعب</th><th>نقاط</th><th>نسبة</th></tr></thead><tbody></tbody></table></div></div>
+    <div id="sectionProfile" class="hidden"><div class="box" id="profileView"></div></div>
+    <div id="sectionGroups" class="hidden"><div class="box" id="groupsView"><h3>📊 المجموعات</h3><p style="font-size:0.8rem;">المشرف هو المسؤول عن إضافة المجموعات والفرق.</p></div></div>
+    <div id="sectionAdmin" class="hidden"><div class="box" id="adminPanel">
+      <h3>⚙️ لوحة الإدارة</h3>
+      <div class="nav">
+        <button class="btn-sm" id="adMatches">📅 مباريات</button>
+        <button class="btn-sm" id="adGroups">📊 مجموعات</button>
+        <button class="btn-sm" id="adSettings">🎨 إعدادات</button>
+        <button class="btn-sm" id="adMessages">💬 رسائل</button>
+        <button class="btn-sm" id="adBot">🤖 بوت</button>
+      </div>
+      <div id="adminContent"></div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  // ========== قاعدة البيانات المشتركة ==========
+  const DB_KEY = 'wc2026_shared_db';
+  
+  function getDB() {
+    try {
+      return JSON.parse(localStorage.getItem(DB_KEY)) || getDefaultDB();
+    } catch(e) {
+      return getDefaultDB();
+    }
+  }
+  
+  function getDefaultDB() {
+    return {
+      passcode: '1',
+      settings: {
+        theme: 'default',
+        lockMinutes: 15,
+        normalPoints: 1,
+        exactPoints: 3,
+        adminUser: 'admin'
+      },
+      users: [],
+      matches: [],
+      predictions: {},
+      messages: [],
+      botPredictions: {},
+      botPoints: 0,
+      groups: []
+    };
+  }
+  
+  function saveDB(db) {
+    localStorage.setItem(DB_KEY, JSON.stringify(db));
+  }
+  
+  let DB = getDB();
+  let currentUser = null;
+  
+  function save() { saveDB(DB); }
+  
+  function toast(msg, duration = 3000) {
+    const c = document.getElementById('toastContainer');
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    t.style.animationDuration = (duration/1000) + 's';
+    c.appendChild(t);
+    setTimeout(() => t.remove(), duration);
+  }
+  
+  function applyTheme() {
+    document.body.className = '';
+    const th = DB.settings.theme;
+    if (th === 'green') document.body.classList.add('t-green');
+    else if (th === 'blue') document.body.classList.add('t-blue');
+    else if (th === 'red') document.body.classList.add('t-red');
+    else if (th === 'purple') document.body.classList.add('t-purple');
+  }
+  
+  function isAdmin() {
+    return currentUser && currentUser.username === DB.settings.adminUser;
+  }
+  
+  function findUser(username) {
+    return DB.users.find(u => u.username === username);
+  }
+  
+  function calcPoints(predH, predA, realH, realA) {
+    if (predH === null || predA === null || realH === null || realA === null) return 0;
+    if (predH === realH && predA === realA) return DB.settings.exactPoints || 3;
+    const pw = predH > predA ? 'h' : (predH < predA ? 'a' : 'd');
+    const rw = realH > realA ? 'h' : (realH < realA ? 'a' : 'd');
+    if (pw === rw) return rw === 'd' ? 2 : (DB.settings.normalPoints || 1);
+    return 0;
+  }
+  
+  function getUserPoints(username) {
+    const preds = DB.predictions[username] || {};
+    return Object.values(preds).reduce((s, p) => s + (p.points || 0), 0);
+  }
+  
+  function getUserCorrect(username) {
+    const preds = DB.predictions[username] || {};
+    const arr = Object.entries(preds).filter(([mid, p]) => p.home !== null && p.points !== undefined);
+    if (arr.length === 0) return 0;
+    return Math.round((arr.filter(([mid, p]) => p.points > 0).length / arr.length) * 100);
+  }
+  
+  function getLeaderboard() {
+    let board = DB.users.map(u => ({
+      username: u.username,
+      avatar: u.avatar || '',
+      points: getUserPoints(u.username),
+      correct: getUserCorrect(u.username)
+    }));
+    // إضافة البوت
+    if (Object.keys(DB.botPredictions).length > 0 || DB.botPoints > 0) {
+      board.push({
+        username: '🤖 البوت (قرد)',
+        avatar: '',
+        points: DB.botPoints || 0,
+        correct: 0,
+        isBot: true
+      });
+    }
+    return board.sort((a, b) => b.points - a.points);
+  }
+  
+  function getMatchStatus(match) {
+    if (!match.date) return 'open';
+    const now = new Date();
+    const mt = new Date(match.date);
+    const lt = new Date(mt.getTime() - (DB.settings.lockMinutes || 15) * 60000);
+    if (now >= mt) return 'started';
+    if (now >= lt) return 'locked';
+    return 'open';
+  }
+  
+  // ========== عرض الأقسام ==========
+  function showSection(id) {
+    ['sectionMatches','sectionTable','sectionProfile','sectionGroups','sectionAdmin'].forEach(s => {
+      document.getElementById(s).classList.add('hidden');
+    });
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('hidden');
+  }
+  
+  // ========== عرض المباريات ==========
+  function renderMatches() {
+    const container = document.getElementById('sectionMatches');
+    if (!DB.matches.length) {
+      container.innerHTML = '<div class="box"><p>لا توجد مباريات بعد. المشرف سيضيفها قريباً.</p></div>';
+      return;
+    }
+    let html = '<div class="box"><h3>📅 المباريات</h3>';
+    DB.matches.forEach(m => {
+      const st = getMatchStatus(m);
+      const pred = (DB.predictions[currentUser?.username] || {})[m.id] || { home: null, away: null };
+      const bp = DB.botPredictions[m.id] || null;
+      const dis = st !== 'open' ? 'disabled' : '';
+      const stText = st === 'locked' ? '🔒 مغلق' : (st === 'started' ? '⏳ بدأ' : '🟢 مفتوح');
+      html += `
+        <div class="match-row ${st !== 'open' ? 'locked' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong>${m.flag1||''} ${m.home} 🆚 ${m.flag2||''} ${m.away}</strong>
+              <div style="font-size:0.7rem;color:var(--muted);">${m.date ? new Date(m.date).toLocaleString('ar-SA') : 'الموعد لم يحدد'}</div>
+              ${m.result ? `<div style="color:#f5c542;">النتيجة: ${m.result.home} - ${m.result.away}</div>` : ''}
+              ${bp ? `<div style="font-size:0.7rem;color:#888;">🤖 توقع البوت: ${bp.home}-${bp.away}</div>` : ''}
+            </div>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <input type="number" class="score-input" placeholder="${m.home}" value="${pred.home!==null?pred.home:''}" id="h_${m.id}" ${dis}>
+              <span>-</span>
+              <input type="number" class="score-input" placeholder="${m.away}" value="${pred.away!==null?pred.away:''}" id="a_${m.id}" ${dis}>
+              <button class="btn-sm" onclick="savePred(${m.id})" ${dis}>💾</button>
+            </div>
+          </div>
+          <div style="font-size:0.7rem;margin-top:3px;">${stText} ${pred.points!==undefined?'⭐ '+pred.points+' نقطة':''}</div>
+        </div>`;
+    });
+    html += '</div>';
+    container.innerHTML = html;
+  }
+  
+  window.savePred = function(mid) {
+    if (!currentUser) return;
+    const h = parseInt(document.getElementById('h_'+mid)?.value);
+    const a = parseInt(document.getElementById('a_'+mid)?.value);
+    if (isNaN(h) || isNaN(a)) { toast('أدخل أهداف صحيحة'); return; }
+    if (!DB.predictions[currentUser.username]) DB.predictions[currentUser.username] = {};
+    DB.predictions[currentUser.username][mid] = { home: h, away: a, points: 0 };
+    const match = DB.matches.find(m => m.id === mid);
+    if (match && match.result) {
+      DB.predictions[currentUser.username][mid].points = calcPoints(h, a, match.result.home, match.result.away);
+    }
+    save();
+    renderMatches();
+    renderLeaderboard();
+    toast('✅ تم الحفظ');
+  };
+  
+  // ========== عرض الترتيب ==========
+  function renderLeaderboard() {
+    const board = getLeaderboard();
+    const tbody = document.querySelector('#leaderboardTable tbody');
+    tbody.innerHTML = '';
+    board.forEach((u, i) => {
+      let medal = '';
+      if (i === 0) medal = '🥇';
+      else if (i === 1) medal = '🥈';
+      else if (i === 2) medal = '🥉';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${medal || (i+1)}</td>
+        <td>
+          ${!u.isBot && u.avatar ? `<img src="${u.avatar}" class="avatar-sm" onerror="this.style.display='none'"> ` : ''}
+          <span class="clickable" onclick="viewProfile('${u.username}')">${u.username}</span>
+          ${u.username === DB.settings.adminUser ? '<span class="badge badge-admin">مشرف</span>' : ''}
+          ${u.isBot ? '<span class="badge">بوت</span>' : ''}
+        </td>
+        <td><strong>${u.points}</strong></td>
+        <td>${u.isBot ? '-' : u.correct + '%'}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+  
+  // ========== الملف التعريفي ==========
+  window.viewProfile = function(username) {
+    if (username.startsWith('🤖')) {
+      document.getElementById('profileView').innerHTML = `<h3>🤖 البوت (القرد)</h3><p>النقاط: ${DB.botPoints||0}</p><p>يتحكم فيه المشرف.</p>`;
+      showSection('sectionProfile');
+      return;
+    }
+    const user = findUser(username);
+    if (!user) return;
+    const pts = getUserPoints(username);
+    const corr = getUserCorrect(username);
+    const preds = DB.predictions[username] || {};
+    const msgs = DB.messages.filter(m => m.to === username || m.to === 'all');
+    let html = `
+      <div style="text-align:center;">
+        ${user.avatar ? `<img src="${user.avatar}" class="avatar-lg">` : '👤'}
+        <h3>${username} ${username===DB.settings.adminUser?'👑':''}</h3>
+        <div class="stat-box"><div class="big">${pts}</div><div class="lbl">نقطة</div></div>
+        <div class="stat-box"><div class="big">${corr}%</div><div class="lbl">صحة التوقعات</div></div>
+        <div class="stat-box"><div class="big">${Object.keys(preds).length}</div><div class="lbl">مباراة متوقعة</div></div>
+      </div>`;
+    if (msgs.length > 0) {
+      html += '<h4 style="margin-top:10px;">💬 رسائل المشرف:</h4>';
+      msgs.forEach(m => { html += `<div class="msg-bubble">${m.text}</div>`; });
+    }
+    html += '<h4 style="margin-top:10px;">📋 آخر التوقعات:</h4>';
+    Object.entries(preds).slice(-10).reverse().forEach(([mid, p]) => {
+      const match = DB.matches.find(m => m.id === parseInt(mid));
+      if (match) html += `<div style="font-size:0.75rem;margin:2px 0;">${match.home} vs ${match.away}: ${p.home}-${p.away} | ⭐${p.points||0}</div>`;
+    });
+    document.getElementById('profileView').innerHTML = html;
+    showSection('sectionProfile');
+  };
+  
+  // ========== المجموعات ==========
+  function renderGroups() {
+    const container = document.getElementById('groupsView');
+    if (!DB.groups.length) {
+      container.innerHTML = '<h3>📊 المجموعات</h3><p style="font-size:0.8rem;">لا توجد مجموعات بعد. المشرف سيضيفها.</p>';
+      return;
+    }
+    let html = '<h3>📊 المجموعات والإقصائيات</h3>';
+    DB.groups.forEach(g => {
+      html += `<details><summary>📁 المجموعة ${g.name} (${g.teams?.length||0} فرق)</summary>`;
+      html += '<table class="group-table"><tr><th>المنتخب</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>له</th><th>عليه</th><th>فارق</th><th>نقاط</th><th>🟨</th></tr>';
+      (g.teams||[]).forEach(t => {
+        html += `<tr>
+          <td>${t.flag||''} ${t.name}</td><td>${t.mp||0}</td><td>${t.w||0}</td><td>${t.d||0}</td><td>${t.l||0}</td>
+          <td>${t.gf||0}</td><td>${t.ga||0}</td><td>${(t.gf||0)-(t.ga||0)}</td><td><strong>${t.pts||0}</strong></td><td>${t.cards||0}</td></tr>`;
+      });
+      html += '</table></details>';
+    });
+    container.innerHTML = html;
+  }
+  
+  // ========== لوحة الإدارة ==========
+  function renderAdmin(panel) {
+    const c = document.getElementById('adminContent');
+    switch(panel) {
+      case 'matches':
+        c.innerHTML = `<h4>📅 المباريات</h4><button class="btn-sm" onclick="addMatch()">➕ إضافة مباراة</button><br><br>`;
+        DB.matches.forEach(m => {
+          c.innerHTML += `
+            <div style="background:var(--card);padding:8px;border-radius:8px;margin:4px 0;">
+              ${m.flag1||''} ${m.home} vs ${m.flag2||''} ${m.away} | ${m.date?new Date(m.date).toLocaleString('ar-SA'):'?'}
+              ${m.result ? ` | نتيجة: ${m.result.home}-${m.result.away}` : ''}
+              <br>نتيجة: <input type="number" id="rh_${m.id}" value="${m.result?.home||''}" style="width:50px;display:inline;"> -
+              <input type="number" id="ra_${m.id}" value="${m.result?.away||''}" style="width:50px;display:inline;">
+              <button class="btn-sm" onclick="setResult(${m.id})">تحديث</button>
+              <button class="btn-sm btn-danger" onclick="deleteMatch(${m.id})">🗑</button>
+            </div>`;
+        });
+        break;
+      case 'groups':
+        c.innerHTML = `<h4>📊 المجموعات</h4><input id="gn" placeholder="اسم المجموعة"><button class="btn-sm" onclick="addGroup()">➕</button><br>`;
+        DB.groups.forEach(g => {
+          c.innerHTML += `<p>📁 ${g.name} (${g.teams?.length||0} فرق) <button class="btn-sm btn-info" onclick="addTeam('${g.name}')">+ فريق</button></p>`;
+        });
+        break;
+      case 'settings':
+        c.innerHTML = `
+          <label>🎨 الثيم:</label><select id="th" onchange="updateS('theme',this.value)">
+            <option value="default" ${DB.settings.theme==='default'?'selected':''}>ذهبي</option>
+            <option value="green" ${DB.settings.theme==='green'?'selected':''}>أخضر</option>
+            <option value="blue" ${DB.settings.theme==='blue'?'selected':''}>أزرق</option>
+            <option value="red" ${DB.settings.theme==='red'?'selected':''}>أحمر</option>
+            <option value="purple" ${DB.settings.theme==='purple'?'selected':''}>بنفسجي</option></select>
+          <label>⏱ القفل قبل المباراة (دقيقة):</label><input type="number" id="lm" value="${DB.settings.lockMinutes}" onchange="updateS('lockMinutes',parseInt(this.value))">
+          <label>⭐ نقاط الفائز:</label><input type="number" id="np" value="${DB.settings.normalPoints}" onchange="updateS('normalPoints',parseInt(this.value))">
+          <label>🎯 نقاط الدقيق:</label><input type="number" id="ep" value="${DB.settings.exactPoints}" onchange="updateS('exactPoints',parseInt(this.value))">
+          <label>👑 اسم المشرف:</label><input id="au" value="${DB.settings.adminUser}" onchange="updateS('adminUser',this.value)">
+          <label>🔑 الرمز السري:</label><input id="pc" value="${DB.passcode}" onchange="DB.passcode=this.value;save();">`;
+        break;
+      case 'messages':
+        c.innerHTML = `<h4>💬 رسائل</h4><select id="mt"><option value="all">الجميع</option>${DB.users.map(u=>`<option value="${u.username}">${u.username}</option>`).join('')}</select>
+          <textarea id="mb" placeholder="الرسالة..."></textarea>
+          <input type="number" id="md" placeholder="مدة الظهور (ثواني)" value="3">
+          <button class="btn-sm" onclick="sendMsg()">📨 إرسال</button>
+          <h4>السابقة:</h4>${DB.messages.slice(-10).reverse().map(m=>`<div class="msg-bubble">[→${m.to}] ${m.text}</div>`).join('')}`;
+        break;
+      case 'bot':
+        c.innerHTML = `<h4>🤖 البوت</h4><p>نقاط البوت: ${DB.botPoints||0}</p>`;
+        DB.matches.forEach(m => {
+          const bp = DB.botPredictions[m.id] || { home: 0, away: 0 };
+          c.innerHTML += `<div>${m.home} vs ${m.away}: <input type="number" id="bh_${m.id}" value="${bp.home}" style="width:50px;display:inline;"> - <input type="number" id="ba_${m.id}" value="${bp.away}" style="width:50px;display:inline;"> <button class="btn-sm" onclick="saveBot(${m.id})">حفظ</button></div>`;
+        });
+        break;
+    }
+  }
+  
+  window.updateS = function(k, v) { DB.settings[k] = v; save(); applyTheme(); toast('✅ تم'); };
+  window.addMatch = function() {
+    const h = prompt('المضيف:'), a = prompt('الضيف:'), d = prompt('التاريخ (YYYY-MM-DD HH:MM):');
+    if (h && a) {
+      DB.matches.push({ id: Date.now(), home: h, away: a, flag1: '', flag2: '', date: d ? new Date(d).toISOString() : '', result: null });
+      save(); renderMatches(); renderAdmin('matches'); toast('✅ تمت الإضافة');
+    }
+  };
+  window.deleteMatch = function(id) { DB.matches = DB.matches.filter(m => m.id !== id); save(); renderMatches(); renderAdmin('matches'); };
+  window.setResult = function(id) {
+    const h = parseInt(document.getElementById('rh_'+id)?.value), a = parseInt(document.getElementById('ra_'+id)?.value);
+    if (isNaN(h) || isNaN(a)) { toast('أدخل نتيجة صحيحة'); return; }
+    const m = DB.matches.find(m => m.id === id);
+    if (m) {
+      m.result = { home: h, away: a };
+      Object.keys(DB.predictions).forEach(uname => {
+        const p = (DB.predictions[uname]||{})[id];
+        if (p) p.points = calcPoints(p.home, p.away, h, a);
+      });
+      // تحديث نقاط البوت
+      const bp = DB.botPredictions[id];
+      if (bp) DB.botPoints = (DB.botPoints||0) + calcPoints(bp.home, bp.away, h, a);
+      save(); renderMatches(); renderLeaderboard(); renderAdmin('matches'); toast('✅ النتيجة تم تحديثها');
+    }
+  };
+  window.addGroup = function() {
+    const n = document.getElementById('gn')?.value.trim();
+    if (n && !DB.groups.find(g => g.name === n)) { DB.groups.push({ name: n, teams: [] }); save(); renderGroups(); renderAdmin('groups'); }
+  };
+  window.addTeam = function(gn) {
+    const g = DB.groups.find(g => g.name === gn);
+    if (g) {
+      const name = prompt('اسم المنتخب:'), flag = prompt('الإيموجي (اختياري):') || '';
+      if (name) { g.teams.push({ name, flag, mp:0, w:0, d:0, l:0, gf:0, ga:0, pts:0, cards:0 }); save(); renderGroups(); renderAdmin('groups'); }
+    }
+  };
+  window.saveBot = function(id) {
+    const h = parseInt(document.getElementById('bh_'+id)?.value), a = parseInt(document.getElementById('ba_'+id)?.value);
+    if (!isNaN(h) && !isNaN(a)) { DB.botPredictions[id] = { home: h, away: a }; save(); renderAdmin('bot'); toast('✅ تم'); }
+  };
+  window.sendMsg = function() {
+    const to = document.getElementById('mt')?.value, text = document.getElementById('mb')?.value.trim(), dur = parseInt(document.getElementById('md')?.value||3);
+    if (!text) return;
+    DB.messages.push({ to, text, time: new Date().toISOString() });
+    save(); renderAdmin('messages');
+    toast('📨 ' + text, dur * 1000);
+  };
+  
+  // ========== الدخول ==========
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    const code = document.getElementById('passInput').value.trim();
+    if (code !== DB.passcode) { toast('❌ رمز خاطئ'); return; }
+    let uname = localStorage.getItem('wc26_username');
+    if (!uname) {
+      uname = prompt('👤 اسمك للمشاركة:');
+      if (!uname || !uname.trim()) return;
+      uname = uname.trim();
+      localStorage.setItem('wc26_username', uname);
+      if (!findUser(uname)) {
+        const av = prompt('🖼 رابط صورتك (اختياري):') || '';
+        DB.users.push({ username: uname, avatar: av, joined: new Date().toISOString() });
+        save();
+      }
+    }
+    currentUser = findUser(uname) || { username: uname, avatar: '' };
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainScreen').classList.remove('hidden');
+    document.getElementById('userTag').textContent = '👤 ' + currentUser.username;
+    if (isAdmin()) document.getElementById('navAdmin').style.display = 'inline-block';
+    applyTheme();
+    renderMatches();
+    renderLeaderboard();
+    renderGroups();
+    showSection('sectionMatches');
+    toast('👋 أهلاً ' + currentUser.username + '!');
+  });
+  
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    localStorage.removeItem('wc26_username');
+    currentUser = null;
+    document.getElementById('mainScreen').classList.add('hidden');
+    document.getElementById('loginScreen').classList.remove('hidden');
+  });
+  
+  // التنقل
+  document.getElementById('navMatches').addEventListener('click', () => { renderMatches(); showSection('sectionMatches'); });
+  document.getElementById('navTable').addEventListener('click', () => { renderLeaderboard(); showSection('sectionTable'); });
+  document.getElementById('navProfile').addEventListener('click', () => { if(currentUser) viewProfile(currentUser.username); });
+  document.getElementById('navGroups').addEventListener('click', () => { renderGroups(); showSection('sectionGroups'); });
+  document.getElementById('navAdmin').addEventListener('click', () => { showSection('sectionAdmin'); renderAdmin('matches'); });
+  document.getElementById('adMatches').addEventListener('click', () => renderAdmin('matches'));
+  document.getElementById('adGroups').addEventListener('click', () => renderAdmin('groups'));
+  document.getElementById('adSettings').addEventListener('click', () => renderAdmin('settings'));
+  document.getElementById('adMessages').addEventListener('click', () => renderAdmin('messages'));
+  document.getElementById('adBot').addEventListener('click', () => renderAdmin('bot'));
+  
+  // تحميل أولي
+  applyTheme();
+  const savedUser = localStorage.getItem('wc26_username');
+  if (savedUser && findUser(savedUser)) {
+    currentUser = findUser(savedUser);
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('mainScreen').classList.remove('hidden');
+    document.getElementById('userTag').textContent = '👤 ' + currentUser.username;
+    if (isAdmin()) document.getElementById('navAdmin').style.display = 'inline-block';
+    renderMatches();
+    renderLeaderboard();
+    renderGroups();
+    showSection('sectionMatches');
+  }
+})();
+</script>
+</body>
+</html>
